@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>عجلة الحظ - أدخل نصوصك</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            color: white;
+        }
+        
+        .container {
+            max-width: 800px;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+            margin-top: 20px;
+        }
+        
+        h1 {
+            text-align: center;
+            margin-bottom: 30px;
+            font-size: 2.5em;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+        
+        .input-section {
+            background: rgba(255, 255, 255, 0.15);
+            padding: 20px;
+            border-radius: 15px;
+            margin-bottom: 30px;
+        }
+        
+        .input-group {
+            display: flex;
+            margin-bottom: 15px;
+            gap: 10px;
+        }
+        
+        input {
+            flex: 1;
+            padding: 12px 15px;
+            border: none;
+            border-radius: 10px;
+            background: rgba(255, 255, 255, 0.9);
+            font-size: 16px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        
+        button {
+            padding: 12px 25px;
+            border: none;
+            border-radius: 10px;
+            background: #ff6b6b;
+            color: white;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        
+        button:hover {
+            background: #ff5252;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 8px rgba(0, 0, 0, 0.2);
+        }
+        
+        .wheel-container {
+            position: relative;
+            width: 300px;
+            height: 300px;
+            margin: 0 auto 30px;
+        }
+        
+        #wheel {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            position: relative;
+            overflow: hidden;
+            transition: transform 4s cubic-bezier(0.17, 0.67, 0.83, 0.67);
+            box-shadow: 0 0 0 8px #fff, 0 0 15px rgba(0, 0, 0, 0.3);
+        }
+        
+        .wheel-item {
+            position: absolute;
+            width: 50%;
+            height: 50%;
+            transform-origin: bottom right;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5);
+        }
+        
+        #pointer {
+            position: absolute;
+            top: -20px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 30px;
+            height: 40px;
+            background: #ff4757;
+            clip-path: polygon(50% 0%, 0% 100%, 100% 100%);
+            z-index: 10;
+            filter: drop-shadow(0 3px 5px rgba(0, 0, 0, 0.3));
+        }
+        
+        #result {
+            text-align: center;
+            font-size: 24px;
+            font-weight: bold;
+            margin: 20px 0;
+            min-height: 40px;
+            padding: 10px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .controls {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        #spin-btn {
+            background: #2ed573;
+            padding: 15px 40px;
+            font-size: 18px;
+        }
+        
+        #spin-btn:hover {
+            background: #26c463;
+        }
+        
+        #reset-btn {
+            background: #3742fa;
+        }
+        
+        #reset-btn:hover {
+            background: #2f36e0;
+        }
+    </style>
+</head>
+<body>
+    <h1>🎡 عجلة الحظ التفاعلية 🎡</h1>
+    
+    <div class="container">
+        <div class="input-section">
+            <h2>أدخل خياراتك هنا:</h2>
+            <div id="inputs-container">
+                <div class="input-group">
+                    <input type="text" class="option-input" placeholder="أدخل الخيار الأول...">
+                </div>
+                <div class="input-group">
+                    <input type="text" class="option-input" placeholder="أدخل الخيار الثاني...">
+                </div>
+            </div>
+            <div class="controls">
+                <button id="add-input">إضافة خيار ➕</button>
+                <button id="remove-input">حذف خيار ➖</button>
+            </div>
+        </div>
+        
+        <div class="wheel-container">
+            <div id="pointer"></div>
+            <div id="wheel"></div>
+        </div>
+        
+        <div id="result">النتيجة ستظهر هنا</div>
+        
+        <div class="controls">
+            <button id="spin-btn">دوران العجلة 🎯</button>
+            <button id="reset-btn">إعادة تعيين 🔄</button>
+        </div>
+    </div>
+
+    <script>
+        const colors = ['#FF6384', '#36A2EB', '#FFCE56', '#4BC0C0', '#9966FF', '#FF9F40', '#FF6384', '#C9CBCF'];
+        let options = ['الخيار 1', 'الخيار 2', 'الخيار 3', 'الخيار 4', 'الخيار 5', 'الخيار 6'];
+        let isSpinning = false;
+
+        const wheel = document.getElementById('wheel');
+        const resultDisplay = document.getElementById('result');
+        const inputsContainer = document.getElementById('inputs-container');
+        const addInputBtn = document.getElementById('add-input');
+        const removeInputBtn = document.getElementById('remove-input');
+        const spinBtn = document.getElementById('spin-btn');
+        const resetBtn = document.getElementById('reset-btn');
+
+        // تهيئة العجلة
+        function initWheel() {
+            wheel.innerHTML = '';
+            const angle = 360 / options.length;
+            
+            options.forEach((option, index) => {
+                const item = document.createElement('div');
+                item.className = 'wheel-item';
+                item.textContent = option;
+                item.style.background = colors[index % colors.length];
+                item.style.transform = `rotate(${index * angle}deg) skewY(${90 - angle}deg)`;
+                
+                // إضافة الحدود
+                item.style.border = '1px solid white';
+                
+                wheel.appendChild(item);
+            });
+        }
+
+        // تحديث الخيارات من المدخلات
+        function updateOptions() {
+            const inputs = document.querySelectorAll('.option-input');
+            options = Array.from(inputs)
+                .map(input => input.value.trim())
+                .filter(value => value !== '');
+            
+            if (options.length === 0) {
+                options = ['أدخل بعض الخيارات أولاً'];
+            }
+            
+            initWheel();
+        }
+
+        // تدوير العجلة
+        function spinWheel() {
+            if (isSpinning) return;
+            
+            updateOptions();
+            if (options.length < 2) {
+                resultDisplay.textContent = 'أضف خيارين على الأقل!';
+                return;
+            }
+            
+            isSpinning = true;
+            resultDisplay.textContent = '...الجارى التدوير';
+            
+            const extraRotations = 5 * 360; // 5 دورات كاملة إضافية
+            const randomIndex = Math.floor(Math.random() * options.length);
+            const anglePerOption = 360 / options.length;
+            const finalRotation = extraRotations + (360 - (randomIndex * anglePerOption));
+            
+            wheel.style.transform = `rotate(${finalRotation}deg)`;
+            
+            setTimeout(() => {
+                resultDisplay.textContent = `🎉 النتيجة: ${options[randomIndex]} 🎉`;
+                isSpinning = false;
+                
+                // تأثير النتيجة
+                resultDisplay.style.animation = 'none';
+                setTimeout(() => {
+                    resultDisplay.style.animation = 'pulse 0.5s';
+                }, 10);
+            }, 4000);
+        }
+
+        // إضافة حقل إدخال جديد
+        function addInput() {
+            const inputGroup = document.createElement('div');
+            inputGroup.className = 'input-group';
+            
+            const input = document.createElement('input');
+            input.type = 'text';
+            input.className = 'option-input';
+            input.placeholder = `أدخل الخيار ${inputsContainer.children.length + 1}...`;
+            
+            inputGroup.appendChild(input);
+            inputsContainer.appendChild(inputGroup);
+            
+            // تحديث العجلة عند إضافة خيار جديد
+            input.addEventListener('input', updateOptions);
+        }
+
+        // إزالة آخر حقل إدخال
+        function removeInput() {
+            if (inputsContainer.children.length > 2) {
+                inputsContainer.removeChild(inputsContainer.lastElementChild);
+                updateOptions();
+            }
+        }
+
+        // إعادة تعيين العجلة
+        function resetWheel() {
+            wheel.style.transform = 'rotate(0deg)';
+            resultDisplay.textContent = 'النتيجة ستظهر هنا';
+            
+            // إعادة تعيين المدخلات
+            const inputs = document.querySelectorAll('.option-input');
+            inputs.forEach((input, index) => {
+                input.value = index < 2 ? `الخيار ${index + 1}` : '';
+            });
+            
+            updateOptions();
+        }
+
+        // إضافة أحداث
+        addInputBtn.addEventListener('click', addInput);
+        removeInputBtn.addEventListener('click', removeInput);
+        spinBtn.addEventListener('click', spinWheel);
+        resetBtn.addEventListener('click', resetWheel);
+
+        // تحديث العجلة عند الكتابة في المدخلات
+        document.querySelectorAll('.option-input').forEach(input => {
+            input.addEventListener('input', updateOptions);
+        });
+
+        // التهيئة الأولية
+        initWheel();
+        
+        // إضافة تأثير CSS للنتيجة
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes pulse {
+                0% { transform: scale(1); }
+                50% { transform: scale(1.05); }
+                100% { transform: scale(1); }
+            }
+        `;
+        document.head.appendChild(style);
+    </script>
+</body>
+</html>
